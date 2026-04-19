@@ -1,0 +1,333 @@
+/* Maika UI Styles */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+SC:wght@400;700&display=swap');
+
+:root {
+  --maika-bg: #0a0a14;
+  --maika-sidebar: rgba(18, 18, 30, 0.7);
+  --maika-accent: #f43f5e; /* Vibrant Pink/Red for Maika accent */
+  --maika-blue: #3b82f6;
+  --maika-glass: rgba(25, 25, 45, 0.6);
+  --maika-border: rgba(255, 255, 255, 0.1);
+}
+
+body, html {
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', 'Noto Sans SC', sans-serif;
+  background: var(--maika-bg);
+  color: #fff;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.maika-container {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+  background: radial-gradient(circle at 70% 20%, #2a1e3b 0%, #0a0a14 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Background Character Simulation */
+.maika-bg {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hero-character {
+  position: absolute;
+  right: -5%;
+  bottom: -10%;
+  height: 110%;
+  object-fit: contain;
+  z-index: 1;
+}
+
+.maika-character-mask {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at 75% 50%, transparent 20%, var(--maika-bg) 80%),
+              linear-gradient(90deg, var(--maika-bg) 0%, transparent 40%);
+  z-index: 2;
+}
+
+/* Sidebar Navigation */
+.maika-sidebar {
+  width: 80px;
+  height: 100%;
+  background: var(--maika-sidebar);
+  backdrop-filter: blur(20px);
+  border-right: 1px solid var(--maika-border);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24px 0;
+  z-index: 10;
+}
+
+.logo-section {
+  margin-bottom: 40px;
+}
+
+.maika-logo {
+  width: 48px;
+  height: 48px;
+  background: linear-gradient(135deg, var(--maika-accent), #8b5cf6);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 24px;
+  box-shadow: 0 0 20px rgba(244, 63, 94, 0.4);
+}
+
+.nav-items, .bottom-items {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.bottom-items {
+  margin-top: auto;
+}
+
+.nav-item {
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.4);
+  cursor: pointer;
+  padding: 12px;
+  border-radius: 12px;
+  transition: all 0.3s;
+}
+
+.nav-item:hover, .nav-item.active {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.nav-item.active {
+  box-shadow: inset 0 0 0 1px var(--maika-border);
+}
+
+/* Main Content Area */
+.maika-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  z-index: 5;
+  padding: 0 40px;
+}
+
+.maika-header {
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.search-bar input {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--maika-border);
+  border-radius: 20px;
+  padding: 8px 24px;
+  color: #fff;
+  width: 300px;
+  outline: none;
+}
+
+.header-actions {
+  display: flex;
+  gap: 24px;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.maika-content {
+  flex: 1;
+  padding-top: 40px;
+}
+
+.acceleration-hero h1 {
+  font-size: 48px;
+  margin: 0;
+  background: linear-gradient(to right, #fff, rgba(255, 255, 255, 0.6));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.acceleration-hero p {
+  color: rgba(255, 255, 255, 0.5);
+  margin-top: 8px;
+  font-size: 18px;
+}
+
+.stats-glass {
+  display: flex;
+  background: var(--maika-glass);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--maika-border);
+  border-radius: 20px;
+  padding: 24px;
+  margin-top: 40px;
+  width: fit-content;
+  gap: 40px;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.stat-item .label {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.4);
+  text-transform: uppercase;
+}
+
+.stat-item .value {
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.value.accent { color: var(--maika-accent); }
+.value.green { color: #10b981; }
+
+.stat-divider {
+  width: 1px;
+  background: var(--maika-border);
+}
+
+.accelerate-btn {
+  margin-top: 40px;
+  background: linear-gradient(135deg, var(--maika-accent), #8b5cf6);
+  border: none;
+  border-radius: 16px;
+  padding: 16px 48px;
+  color: #fff;
+  font-weight: bold;
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  transition: all 0.3s;
+  box-shadow: 0 10px 30px rgba(244, 63, 94, 0.3);
+}
+
+.accelerate-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 15px 40px rgba(244, 63, 94, 0.5);
+}
+
+.accelerate-btn.active {
+  background: #1f2937;
+  box-shadow: none;
+}
+
+/* Game Section */
+.game-section {
+  margin-top: 80px;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.section-header a {
+  color: var(--maika-accent);
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.game-grid {
+  display: flex;
+  gap: 24px;
+}
+
+.game-card {
+  width: 200px;
+  background: var(--maika-glass);
+  border: 1px solid var(--maika-border);
+  border-radius: 16px;
+  overflow: hidden;
+  transition: all 0.3s;
+}
+
+.game-card:hover {
+  transform: scale(1.05);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.game-banner {
+  height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255, 255, 255, 0.1);
+}
+
+.game-info {
+  padding: 16px;
+}
+
+.game-info h4 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.game-info span {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+/* Right Panel */
+.maika-right-panel {
+  width: 320px;
+  background: var(--maika-sidebar);
+  backdrop-filter: blur(20px);
+  border-left: 1px solid var(--maika-border);
+  padding: 24px;
+  z-index: 10;
+}
+
+.news-item {
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+.news-tag {
+  display: inline-block;
+  background: var(--maika-accent);
+  font-size: 10px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  margin-bottom: 8px;
+}
+
+.news-item p {
+  font-size: 14px;
+  margin: 0 0 8px 0;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.news-item .date {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.3);
+}
